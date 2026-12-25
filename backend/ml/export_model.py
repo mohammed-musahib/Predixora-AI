@@ -37,20 +37,22 @@ TARGET_COLUMN = "Failure_In_24_Hours"
 
 DEFAULT_CSV_CANDIDATES = [
     os.path.join(os.path.dirname(os.path.abspath(__file__)), "iot_sensor_telemetry.csv"),
-    r"C:\Users\Musahib\.gemini\antigravity\scratch\predictive-maintenance\iot_sensor_telemetry.csv",
+    os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "iot_sensor_telemetry.csv"),
 ]
 
 
 def resolve_csv_path(explicit_path: str | None) -> str:
-    if explicit_path:
-        if not os.path.exists(explicit_path):
-            raise FileNotFoundError(f"Dataset CSV not found: {explicit_path}")
-        return explicit_path
+    candidate_explicit = explicit_path or os.environ.get("TELEMETRY_CSV_PATH")
+    if candidate_explicit:
+        if not os.path.exists(candidate_explicit):
+            raise FileNotFoundError(f"Dataset CSV not found: {candidate_explicit}")
+        return candidate_explicit
     for candidate in DEFAULT_CSV_CANDIDATES:
         if os.path.exists(candidate):
             return candidate
     raise FileNotFoundError(
-        "Could not locate iot_sensor_telemetry.csv. Pass --data path/to/iot_sensor_telemetry.csv"
+        "Could not locate iot_sensor_telemetry.csv. "
+        "Pass --data path/to/iot_sensor_telemetry.csv or set TELEMETRY_CSV_PATH."
     )
 
 

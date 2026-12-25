@@ -40,7 +40,14 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 BASE_ML_DIR = os.path.dirname(os.path.abspath(__file__))
-CSV_PATH = r"C:\Users\Musahib\.gemini\antigravity\scratch\predictive-maintenance\iot_sensor_telemetry.csv"
+DEFAULT_CSV_CANDIDATES = [
+    os.path.join(BASE_ML_DIR, "iot_sensor_telemetry.csv"),
+    os.path.join(os.path.dirname(BASE_ML_DIR), "data", "iot_sensor_telemetry.csv"),
+]
+CSV_PATH = os.environ.get("TELEMETRY_CSV_PATH") or next(
+    (p for p in DEFAULT_CSV_CANDIDATES if os.path.exists(p)),
+    DEFAULT_CSV_CANDIDATES[0],
+)
 ORIG_MODEL_PATH = os.path.join(BASE_ML_DIR, "model.pkl")
 OUT_JSON_PATH = os.path.join(BASE_ML_DIR, "model_diagnosis.json")
 
@@ -160,6 +167,11 @@ def build_candidates() -> dict:
 
 
 def main() -> None:
+    if not os.path.exists(CSV_PATH):
+        raise FileNotFoundError(
+            "Could not locate iot_sensor_telemetry.csv. "
+            "Set TELEMETRY_CSV_PATH or place it at backend/ml/iot_sensor_telemetry.csv."
+        )
     # 1. Exact preprocessing matching run_project.py / Colab
     df = pd.read_csv(CSV_PATH)
     df.columns = df.columns.str.strip()
