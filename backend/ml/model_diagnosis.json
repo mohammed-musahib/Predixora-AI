@@ -1,0 +1,2188 @@
+{
+  "generated_at_utc": "2026-12-25T18:43:27.907694+00:00",
+  "source_dataset": "iot_sensor_telemetry.csv",
+  "splits": {
+    "chronological_verified": true,
+    "total_rows": 9965,
+    "total_positives": 15,
+    "positive_rate_pct": 0.1505,
+    "inner_train": {
+      "rows": 5979,
+      "normal": 5970,
+      "failures": 9,
+      "start": "2023-01-01 11:00:00",
+      "end": "2023-09-07 13:00:00"
+    },
+    "validation": {
+      "rows": 1993,
+      "normal": 1990,
+      "failures": 3,
+      "start": "2023-09-07 14:00:00",
+      "end": "2023-11-29 14:00:00"
+    },
+    "full_train": {
+      "rows": 7972,
+      "normal": 7960,
+      "failures": 12,
+      "start": "2023-01-01 11:00:00",
+      "end": "2023-11-29 14:00:00"
+    },
+    "untouched_test": {
+      "rows": 1993,
+      "normal": 1990,
+      "failures": 3,
+      "start": "2023-11-29 15:00:00",
+      "end": "2024-02-20 15:00:00"
+    }
+  },
+  "original_preserved_model": {
+    "label": "Original Random Forest (Colab model.pkl, untouched)",
+    "default_threshold": 0.5,
+    "untouched_test_metrics": {
+      "threshold": 0.5,
+      "accuracy": 0.998495,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tn": 1990,
+      "fp": 0,
+      "fn": 3,
+      "tp": 0,
+      "confusion_matrix": [
+        [
+          1990,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "predicted_positives": 0
+    },
+    "probability_distribution": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "p99": 0.047081,
+      "max": 0.479499,
+      "count_ge_0_50": 0,
+      "count_ge_0_30": 4,
+      "count_ge_0_20": 6,
+      "count_ge_0_10": 15
+    },
+    "positive_test_rows": [
+      {
+        "row_index": 9180,
+        "timestamp": "2024-01-18 23:00:00",
+        "temp_c": 76.48,
+        "vibration_mm": 4.264,
+        "predicted_prob": 0.039951,
+        "rank_in_test": 23
+      },
+      {
+        "row_index": 9411,
+        "timestamp": "2024-01-28 14:00:00",
+        "temp_c": 82.78,
+        "vibration_mm": 3.899,
+        "predicted_prob": 0.439537,
+        "rank_in_test": 3
+      },
+      {
+        "row_index": 9474,
+        "timestamp": "2024-01-31 05:00:00",
+        "temp_c": 85.79,
+        "vibration_mm": 3.994,
+        "predicted_prob": 0.286229,
+        "rank_in_test": 5
+      }
+    ],
+    "top_test_probabilities": [
+      {
+        "row_index": 9475,
+        "timestamp": "2024-01-31 06:00:00",
+        "actual_label": 0,
+        "predicted_prob": 0.479499,
+        "temp_c": 81.77,
+        "vibration_mm": 3.842
+      },
+      {
+        "row_index": 9181,
+        "timestamp": "2024-01-19 00:00:00",
+        "actual_label": 0,
+        "predicted_prob": 0.466156,
+        "temp_c": 84.11,
+        "vibration_mm": 3.868
+      },
+      {
+        "row_index": 9411,
+        "timestamp": "2024-01-28 14:00:00",
+        "actual_label": 1,
+        "predicted_prob": 0.439537,
+        "temp_c": 82.78,
+        "vibration_mm": 3.899
+      },
+      {
+        "row_index": 9412,
+        "timestamp": "2024-01-28 15:00:00",
+        "actual_label": 0,
+        "predicted_prob": 0.396238,
+        "temp_c": 82.6,
+        "vibration_mm": 3.994
+      },
+      {
+        "row_index": 9474,
+        "timestamp": "2024-01-31 05:00:00",
+        "actual_label": 1,
+        "predicted_prob": 0.286229,
+        "temp_c": 85.79,
+        "vibration_mm": 3.994
+      },
+      {
+        "row_index": 9179,
+        "timestamp": "2024-01-18 22:00:00",
+        "actual_label": 0,
+        "predicted_prob": 0.239633,
+        "temp_c": 78.73,
+        "vibration_mm": 4.005
+      },
+      {
+        "row_index": 9407,
+        "timestamp": "2024-01-28 10:00:00",
+        "actual_label": 0,
+        "predicted_prob": 0.193094,
+        "temp_c": 80.82,
+        "vibration_mm": 3.76
+      },
+      {
+        "row_index": 9477,
+        "timestamp": "2024-01-31 08:00:00",
+        "actual_label": 0,
+        "predicted_prob": 0.17318,
+        "temp_c": 81.52,
+        "vibration_mm": 3.858
+      }
+    ],
+    "validation_selected_threshold_applied_to_test": {
+      "threshold": 0.15,
+      "accuracy": 0.995484,
+      "precision": 0.2,
+      "recall": 0.6667,
+      "f1": 0.3077,
+      "tn": 1982,
+      "fp": 8,
+      "fn": 1,
+      "tp": 2,
+      "confusion_matrix": [
+        [
+          1982,
+          8
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "predicted_positives": 10
+    },
+    "selected_threshold_from_val": 0.15
+  },
+  "validation_pr_curves": {
+    "original_rf": [
+      {
+        "recall": 1.0,
+        "precision": 0.0015,
+        "threshold": 0.0
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.05,
+        "threshold": 0.0033
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0526,
+        "threshold": 0.0033
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0536,
+        "threshold": 0.0033
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0566,
+        "threshold": 0.0033
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0588,
+        "threshold": 0.0066
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.06,
+        "threshold": 0.0067
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0612,
+        "threshold": 0.01
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0625,
+        "threshold": 0.01
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0638,
+        "threshold": 0.0133
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0652,
+        "threshold": 0.0133
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0667,
+        "threshold": 0.0133
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0682,
+        "threshold": 0.0133
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0698,
+        "threshold": 0.0167
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0714,
+        "threshold": 0.02
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0732,
+        "threshold": 0.02
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.075,
+        "threshold": 0.0233
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0769,
+        "threshold": 0.0233
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0789,
+        "threshold": 0.0266
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0811,
+        "threshold": 0.0266
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0833,
+        "threshold": 0.0266
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0857,
+        "threshold": 0.0333
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0882,
+        "threshold": 0.0366
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0909,
+        "threshold": 0.0366
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0938,
+        "threshold": 0.0366
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0968,
+        "threshold": 0.0366
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1,
+        "threshold": 0.0399
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1034,
+        "threshold": 0.0466
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1071,
+        "threshold": 0.0499
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1111,
+        "threshold": 0.0533
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1154,
+        "threshold": 0.0565
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.12,
+        "threshold": 0.0599
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.125,
+        "threshold": 0.0599
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1304,
+        "threshold": 0.0599
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1364,
+        "threshold": 0.0665
+      },
+      {
+        "recall": 0.6667,
+        "precision": 0.0952,
+        "threshold": 0.0665
+      },
+      {
+        "recall": 0.6667,
+        "precision": 0.1,
+        "threshold": 0.0666
+      },
+      {
+        "recall": 0.6667,
+        "precision": 0.1053,
+        "threshold": 0.0666
+      },
+      {
+        "recall": 0.6667,
+        "precision": 0.1111,
+        "threshold": 0.0732
+      },
+      {
+        "recall": 0.6667,
+        "precision": 0.1176,
+        "threshold": 0.0732
+      },
+      {
+        "recall": 0.6667,
+        "precision": 0.125,
+        "threshold": 0.0765
+      },
+      {
+        "recall": 0.6667,
+        "precision": 0.1333,
+        "threshold": 0.0799
+      },
+      {
+        "recall": 0.6667,
+        "precision": 0.1429,
+        "threshold": 0.0866
+      },
+      {
+        "recall": 0.6667,
+        "precision": 0.1538,
+        "threshold": 0.0932
+      },
+      {
+        "recall": 0.3333,
+        "precision": 0.0833,
+        "threshold": 0.1065
+      },
+      {
+        "recall": 0.3333,
+        "precision": 0.0909,
+        "threshold": 0.1131
+      },
+      {
+        "recall": 0.3333,
+        "precision": 0.1,
+        "threshold": 0.1131
+      },
+      {
+        "recall": 0.3333,
+        "precision": 0.1111,
+        "threshold": 0.1132
+      },
+      {
+        "recall": 0.3333,
+        "precision": 0.125,
+        "threshold": 0.1164
+      },
+      {
+        "recall": 0.3333,
+        "precision": 0.1429,
+        "threshold": 0.1165
+      },
+      {
+        "recall": 0.3333,
+        "precision": 0.1667,
+        "threshold": 0.1365
+      },
+      {
+        "recall": 0.3333,
+        "precision": 0.2,
+        "threshold": 0.1564
+      },
+      {
+        "recall": 0.3333,
+        "precision": 0.25,
+        "threshold": 0.1898
+      },
+      {
+        "recall": 0.0,
+        "precision": 0.0,
+        "threshold": 0.243
+      },
+      {
+        "recall": 0.0,
+        "precision": 0.0,
+        "threshold": 0.2696
+      },
+      {
+        "recall": 0.0,
+        "precision": 0.0,
+        "threshold": 0.313
+      },
+      {
+        "recall": 0.0,
+        "precision": 1.0,
+        "threshold": 1.0
+      }
+    ],
+    "selected_model": [
+      {
+        "recall": 1.0,
+        "precision": 0.0015,
+        "threshold": 0.0
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.05,
+        "threshold": 0.0033
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0526,
+        "threshold": 0.0033
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0536,
+        "threshold": 0.0033
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0566,
+        "threshold": 0.0033
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0588,
+        "threshold": 0.0066
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.06,
+        "threshold": 0.0067
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0612,
+        "threshold": 0.01
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0625,
+        "threshold": 0.01
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0638,
+        "threshold": 0.0133
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0652,
+        "threshold": 0.0133
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0667,
+        "threshold": 0.0133
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0682,
+        "threshold": 0.0133
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0698,
+        "threshold": 0.0167
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0714,
+        "threshold": 0.02
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0732,
+        "threshold": 0.02
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.075,
+        "threshold": 0.0233
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0769,
+        "threshold": 0.0233
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0789,
+        "threshold": 0.0266
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0811,
+        "threshold": 0.0266
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0833,
+        "threshold": 0.0266
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0857,
+        "threshold": 0.0333
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0882,
+        "threshold": 0.0366
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0909,
+        "threshold": 0.0366
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0938,
+        "threshold": 0.0366
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0968,
+        "threshold": 0.0366
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1,
+        "threshold": 0.0399
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1034,
+        "threshold": 0.0466
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1071,
+        "threshold": 0.0499
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1111,
+        "threshold": 0.0533
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1154,
+        "threshold": 0.0565
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.12,
+        "threshold": 0.0599
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.125,
+        "threshold": 0.0599
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1304,
+        "threshold": 0.0599
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1364,
+        "threshold": 0.0665
+      },
+      {
+        "recall": 0.6667,
+        "precision": 0.0952,
+        "threshold": 0.0665
+      },
+      {
+        "recall": 0.6667,
+        "precision": 0.1,
+        "threshold": 0.0666
+      },
+      {
+        "recall": 0.6667,
+        "precision": 0.1053,
+        "threshold": 0.0666
+      },
+      {
+        "recall": 0.6667,
+        "precision": 0.1111,
+        "threshold": 0.0732
+      },
+      {
+        "recall": 0.6667,
+        "precision": 0.1176,
+        "threshold": 0.0732
+      },
+      {
+        "recall": 0.6667,
+        "precision": 0.125,
+        "threshold": 0.0765
+      },
+      {
+        "recall": 0.6667,
+        "precision": 0.1333,
+        "threshold": 0.0799
+      },
+      {
+        "recall": 0.6667,
+        "precision": 0.1429,
+        "threshold": 0.0866
+      },
+      {
+        "recall": 0.6667,
+        "precision": 0.1538,
+        "threshold": 0.0932
+      },
+      {
+        "recall": 0.3333,
+        "precision": 0.0833,
+        "threshold": 0.1065
+      },
+      {
+        "recall": 0.3333,
+        "precision": 0.0909,
+        "threshold": 0.1131
+      },
+      {
+        "recall": 0.3333,
+        "precision": 0.1,
+        "threshold": 0.1131
+      },
+      {
+        "recall": 0.3333,
+        "precision": 0.1111,
+        "threshold": 0.1132
+      },
+      {
+        "recall": 0.3333,
+        "precision": 0.125,
+        "threshold": 0.1164
+      },
+      {
+        "recall": 0.3333,
+        "precision": 0.1429,
+        "threshold": 0.1165
+      },
+      {
+        "recall": 0.3333,
+        "precision": 0.1667,
+        "threshold": 0.1365
+      },
+      {
+        "recall": 0.3333,
+        "precision": 0.2,
+        "threshold": 0.1564
+      },
+      {
+        "recall": 0.3333,
+        "precision": 0.25,
+        "threshold": 0.1898
+      },
+      {
+        "recall": 0.0,
+        "precision": 0.0,
+        "threshold": 0.243
+      },
+      {
+        "recall": 0.0,
+        "precision": 0.0,
+        "threshold": 0.2696
+      },
+      {
+        "recall": 0.0,
+        "precision": 0.0,
+        "threshold": 0.313
+      },
+      {
+        "recall": 0.0,
+        "precision": 1.0,
+        "threshold": 1.0
+      }
+    ],
+    "selected_model_id": "original_rf",
+    "selected_model_label": "Original Random Forest (Colab config)"
+  },
+  "validation_threshold_sweep": {
+    "original_rf": [
+      {
+        "threshold": 0.05,
+        "accuracy": 0.987958,
+        "precision": 0.1111,
+        "recall": 1.0,
+        "f1": 0.2,
+        "tn": 1966,
+        "fp": 24,
+        "fn": 0,
+        "tp": 3,
+        "confusion_matrix": [
+          [
+            1966,
+            24
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "predicted_positives": 27
+      },
+      {
+        "threshold": 0.1,
+        "accuracy": 0.993477,
+        "precision": 0.0833,
+        "recall": 0.3333,
+        "f1": 0.1333,
+        "tn": 1979,
+        "fp": 11,
+        "fn": 2,
+        "tp": 1,
+        "confusion_matrix": [
+          [
+            1979,
+            11
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "predicted_positives": 12
+      },
+      {
+        "threshold": 0.15,
+        "accuracy": 0.996989,
+        "precision": 0.2,
+        "recall": 0.3333,
+        "f1": 0.25,
+        "tn": 1986,
+        "fp": 4,
+        "fn": 2,
+        "tp": 1,
+        "confusion_matrix": [
+          [
+            1986,
+            4
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "predicted_positives": 5
+      },
+      {
+        "threshold": 0.2,
+        "accuracy": 0.996989,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1987,
+        "fp": 3,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1987,
+            3
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 3
+      },
+      {
+        "threshold": 0.25,
+        "accuracy": 0.997491,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1988,
+        "fp": 2,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1988,
+            2
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 2
+      },
+      {
+        "threshold": 0.3,
+        "accuracy": 0.997993,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1989,
+        "fp": 1,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1989,
+            1
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 1
+      },
+      {
+        "threshold": 0.35,
+        "accuracy": 0.998495,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1990,
+        "fp": 0,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1990,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 0
+      },
+      {
+        "threshold": 0.4,
+        "accuracy": 0.998495,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1990,
+        "fp": 0,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1990,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 0
+      },
+      {
+        "threshold": 0.45,
+        "accuracy": 0.998495,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1990,
+        "fp": 0,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1990,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 0
+      },
+      {
+        "threshold": 0.5,
+        "accuracy": 0.998495,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1990,
+        "fp": 0,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1990,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 0
+      },
+      {
+        "threshold": 0.55,
+        "accuracy": 0.998495,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1990,
+        "fp": 0,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1990,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 0
+      },
+      {
+        "threshold": 0.6,
+        "accuracy": 0.998495,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1990,
+        "fp": 0,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1990,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 0
+      },
+      {
+        "threshold": 0.65,
+        "accuracy": 0.998495,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1990,
+        "fp": 0,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1990,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 0
+      },
+      {
+        "threshold": 0.7,
+        "accuracy": 0.998495,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1990,
+        "fp": 0,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1990,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 0
+      },
+      {
+        "threshold": 0.75,
+        "accuracy": 0.998495,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1990,
+        "fp": 0,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1990,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 0
+      },
+      {
+        "threshold": 0.8,
+        "accuracy": 0.998495,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1990,
+        "fp": 0,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1990,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 0
+      },
+      {
+        "threshold": 0.85,
+        "accuracy": 0.998495,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1990,
+        "fp": 0,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1990,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 0
+      },
+      {
+        "threshold": 0.9,
+        "accuracy": 0.998495,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1990,
+        "fp": 0,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1990,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 0
+      },
+      {
+        "threshold": 0.95,
+        "accuracy": 0.998495,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1990,
+        "fp": 0,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1990,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 0
+      }
+    ],
+    "selected_model": [
+      {
+        "threshold": 0.05,
+        "accuracy": 0.987958,
+        "precision": 0.1111,
+        "recall": 1.0,
+        "f1": 0.2,
+        "tn": 1966,
+        "fp": 24,
+        "fn": 0,
+        "tp": 3,
+        "confusion_matrix": [
+          [
+            1966,
+            24
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "predicted_positives": 27
+      },
+      {
+        "threshold": 0.1,
+        "accuracy": 0.993477,
+        "precision": 0.0833,
+        "recall": 0.3333,
+        "f1": 0.1333,
+        "tn": 1979,
+        "fp": 11,
+        "fn": 2,
+        "tp": 1,
+        "confusion_matrix": [
+          [
+            1979,
+            11
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "predicted_positives": 12
+      },
+      {
+        "threshold": 0.15,
+        "accuracy": 0.996989,
+        "precision": 0.2,
+        "recall": 0.3333,
+        "f1": 0.25,
+        "tn": 1986,
+        "fp": 4,
+        "fn": 2,
+        "tp": 1,
+        "confusion_matrix": [
+          [
+            1986,
+            4
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "predicted_positives": 5
+      },
+      {
+        "threshold": 0.2,
+        "accuracy": 0.996989,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1987,
+        "fp": 3,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1987,
+            3
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 3
+      },
+      {
+        "threshold": 0.25,
+        "accuracy": 0.997491,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1988,
+        "fp": 2,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1988,
+            2
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 2
+      },
+      {
+        "threshold": 0.3,
+        "accuracy": 0.997993,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1989,
+        "fp": 1,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1989,
+            1
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 1
+      },
+      {
+        "threshold": 0.35,
+        "accuracy": 0.998495,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1990,
+        "fp": 0,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1990,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 0
+      },
+      {
+        "threshold": 0.4,
+        "accuracy": 0.998495,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1990,
+        "fp": 0,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1990,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 0
+      },
+      {
+        "threshold": 0.45,
+        "accuracy": 0.998495,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1990,
+        "fp": 0,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1990,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 0
+      },
+      {
+        "threshold": 0.5,
+        "accuracy": 0.998495,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1990,
+        "fp": 0,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1990,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 0
+      },
+      {
+        "threshold": 0.55,
+        "accuracy": 0.998495,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1990,
+        "fp": 0,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1990,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 0
+      },
+      {
+        "threshold": 0.6,
+        "accuracy": 0.998495,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1990,
+        "fp": 0,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1990,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 0
+      },
+      {
+        "threshold": 0.65,
+        "accuracy": 0.998495,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1990,
+        "fp": 0,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1990,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 0
+      },
+      {
+        "threshold": 0.7,
+        "accuracy": 0.998495,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1990,
+        "fp": 0,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1990,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 0
+      },
+      {
+        "threshold": 0.75,
+        "accuracy": 0.998495,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1990,
+        "fp": 0,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1990,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 0
+      },
+      {
+        "threshold": 0.8,
+        "accuracy": 0.998495,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1990,
+        "fp": 0,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1990,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 0
+      },
+      {
+        "threshold": 0.85,
+        "accuracy": 0.998495,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1990,
+        "fp": 0,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1990,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 0
+      },
+      {
+        "threshold": 0.9,
+        "accuracy": 0.998495,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1990,
+        "fp": 0,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1990,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 0
+      },
+      {
+        "threshold": 0.95,
+        "accuracy": 0.998495,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1990,
+        "fp": 0,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1990,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 0
+      }
+    ]
+  },
+  "model_comparison": [
+    {
+      "id": "original_rf",
+      "label": "Original Random Forest (Colab config)",
+      "notes": "Exact Colab hyperparameters (balanced class weights, min_samples_leaf=2).",
+      "validation_pr_auc": 0.1801,
+      "validation_max_prob": 0.313,
+      "validation_at_0_50": {
+        "threshold": 0.5,
+        "accuracy": 0.998495,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1990,
+        "fp": 0,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1990,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 0
+      },
+      "selected_threshold_from_val": 0.15,
+      "validation_at_selected_threshold": {
+        "threshold": 0.15,
+        "accuracy": 0.996989,
+        "precision": 0.2,
+        "recall": 0.3333,
+        "f1": 0.25,
+        "tn": 1986,
+        "fp": 4,
+        "fn": 2,
+        "tp": 1,
+        "confusion_matrix": [
+          [
+            1986,
+            4
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "predicted_positives": 5
+      },
+      "untouched_test_pr_auc": 0.2879,
+      "untouched_test_max_prob": 0.4795,
+      "untouched_test_at_0_50": {
+        "threshold": 0.5,
+        "accuracy": 0.998495,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1990,
+        "fp": 0,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1990,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 0
+      },
+      "untouched_test_at_val_threshold": {
+        "threshold": 0.15,
+        "accuracy": 0.995484,
+        "precision": 0.2,
+        "recall": 0.6667,
+        "f1": 0.3077,
+        "tn": 1982,
+        "fp": 8,
+        "fn": 1,
+        "tp": 2,
+        "confusion_matrix": [
+          [
+            1982,
+            8
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "predicted_positives": 10
+      }
+    },
+    {
+      "id": "regularized_rf",
+      "label": "Random Forest (Depth=6, balanced_subsample)",
+      "notes": "Shallower trees with per-tree balanced subsampling to reduce sharp overfitting on 9 inner-train failures.",
+      "validation_pr_auc": 0.1435,
+      "validation_max_prob": 0.7504,
+      "validation_at_0_50": {
+        "threshold": 0.5,
+        "accuracy": 0.997491,
+        "precision": 0.25,
+        "recall": 0.3333,
+        "f1": 0.2857,
+        "tn": 1987,
+        "fp": 3,
+        "fn": 2,
+        "tp": 1,
+        "confusion_matrix": [
+          [
+            1987,
+            3
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "predicted_positives": 4
+      },
+      "selected_threshold_from_val": 0.5,
+      "validation_at_selected_threshold": {
+        "threshold": 0.5,
+        "accuracy": 0.997491,
+        "precision": 0.25,
+        "recall": 0.3333,
+        "f1": 0.2857,
+        "tn": 1987,
+        "fp": 3,
+        "fn": 2,
+        "tp": 1,
+        "confusion_matrix": [
+          [
+            1987,
+            3
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "predicted_positives": 4
+      },
+      "untouched_test_pr_auc": 0.2802,
+      "untouched_test_max_prob": 0.8524,
+      "untouched_test_at_0_50": {
+        "threshold": 0.5,
+        "accuracy": 0.995484,
+        "precision": 0.2,
+        "recall": 0.6667,
+        "f1": 0.3077,
+        "tn": 1982,
+        "fp": 8,
+        "fn": 1,
+        "tp": 2,
+        "confusion_matrix": [
+          [
+            1982,
+            8
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "predicted_positives": 10
+      },
+      "untouched_test_at_val_threshold": {
+        "threshold": 0.5,
+        "accuracy": 0.995484,
+        "precision": 0.2,
+        "recall": 0.6667,
+        "f1": 0.3077,
+        "tn": 1982,
+        "fp": 8,
+        "fn": 1,
+        "tp": 2,
+        "confusion_matrix": [
+          [
+            1982,
+            8
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "predicted_positives": 10
+      }
+    },
+    {
+      "id": "hist_gb",
+      "label": "HistGradientBoosting (Balanced)",
+      "notes": "Regularized gradient-boosted trees weighted inversely to class frequency.",
+      "validation_pr_auc": 0.0963,
+      "validation_max_prob": 0.9668,
+      "validation_at_0_50": {
+        "threshold": 0.5,
+        "accuracy": 0.996989,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1987,
+        "fp": 3,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1987,
+            3
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 3
+      },
+      "selected_threshold_from_val": 0.05,
+      "validation_at_selected_threshold": {
+        "threshold": 0.05,
+        "accuracy": 0.993979,
+        "precision": 0.1538,
+        "recall": 0.6667,
+        "f1": 0.25,
+        "tn": 1979,
+        "fp": 11,
+        "fn": 1,
+        "tp": 2,
+        "confusion_matrix": [
+          [
+            1979,
+            11
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "predicted_positives": 13
+      },
+      "untouched_test_pr_auc": 0.0691,
+      "untouched_test_max_prob": 0.9924,
+      "untouched_test_at_0_50": {
+        "threshold": 0.5,
+        "accuracy": 0.994982,
+        "precision": 0.1111,
+        "recall": 0.3333,
+        "f1": 0.1667,
+        "tn": 1982,
+        "fp": 8,
+        "fn": 2,
+        "tp": 1,
+        "confusion_matrix": [
+          [
+            1982,
+            8
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "predicted_positives": 9
+      },
+      "untouched_test_at_val_threshold": {
+        "threshold": 0.05,
+        "accuracy": 0.989965,
+        "precision": 0.0526,
+        "recall": 0.3333,
+        "f1": 0.0909,
+        "tn": 1972,
+        "fp": 18,
+        "fn": 2,
+        "tp": 1,
+        "confusion_matrix": [
+          [
+            1972,
+            18
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "predicted_positives": 19
+      }
+    },
+    {
+      "id": "extra_trees",
+      "label": "Extra Trees Classifier (Balanced)",
+      "notes": "Randomized split thresholds smooth probability estimates in sparse minority regions.",
+      "validation_pr_auc": 0.0653,
+      "validation_max_prob": 0.5538,
+      "validation_at_0_50": {
+        "threshold": 0.5,
+        "accuracy": 0.997993,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tn": 1989,
+        "fp": 1,
+        "fn": 3,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            1989,
+            1
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "predicted_positives": 1
+      },
+      "selected_threshold_from_val": 0.1,
+      "validation_at_selected_threshold": {
+        "threshold": 0.1,
+        "accuracy": 0.974912,
+        "precision": 0.0566,
+        "recall": 1.0,
+        "f1": 0.1071,
+        "tn": 1940,
+        "fp": 50,
+        "fn": 0,
+        "tp": 3,
+        "confusion_matrix": [
+          [
+            1940,
+            50
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "predicted_positives": 53
+      },
+      "untouched_test_pr_auc": 0.4879,
+      "untouched_test_max_prob": 0.6013,
+      "untouched_test_at_0_50": {
+        "threshold": 0.5,
+        "accuracy": 0.996989,
+        "precision": 0.2,
+        "recall": 0.3333,
+        "f1": 0.25,
+        "tn": 1986,
+        "fp": 4,
+        "fn": 2,
+        "tp": 1,
+        "confusion_matrix": [
+          [
+            1986,
+            4
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "predicted_positives": 5
+      },
+      "untouched_test_at_val_threshold": {
+        "threshold": 0.1,
+        "accuracy": 0.97993,
+        "precision": 0.0698,
+        "recall": 1.0,
+        "f1": 0.1304,
+        "tn": 1950,
+        "fp": 40,
+        "fn": 0,
+        "tp": 3,
+        "confusion_matrix": [
+          [
+            1950,
+            40
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "predicted_positives": 43
+      }
+    },
+    {
+      "id": "balanced_lr",
+      "label": "Logistic Regression (StandardScaled, Balanced)",
+      "notes": "Smooth linear probability boundary; often ranks rare extreme anomalies cleanly with fewer parameters.",
+      "validation_pr_auc": 0.0341,
+      "validation_max_prob": 0.9959,
+      "validation_at_0_50": {
+        "threshold": 0.5,
+        "accuracy": 0.962368,
+        "precision": 0.0385,
+        "recall": 1.0,
+        "f1": 0.0741,
+        "tn": 1915,
+        "fp": 75,
+        "fn": 0,
+        "tp": 3,
+        "confusion_matrix": [
+          [
+            1915,
+            75
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "predicted_positives": 78
+      },
+      "selected_threshold_from_val": 0.7,
+      "validation_at_selected_threshold": {
+        "threshold": 0.7,
+        "accuracy": 0.969895,
+        "precision": 0.0476,
+        "recall": 1.0,
+        "f1": 0.0909,
+        "tn": 1930,
+        "fp": 60,
+        "fn": 0,
+        "tp": 3,
+        "confusion_matrix": [
+          [
+            1930,
+            60
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "predicted_positives": 63
+      },
+      "untouched_test_pr_auc": 0.0844,
+      "untouched_test_max_prob": 0.9999,
+      "untouched_test_at_0_50": {
+        "threshold": 0.5,
+        "accuracy": 0.958354,
+        "precision": 0.0349,
+        "recall": 1.0,
+        "f1": 0.0674,
+        "tn": 1907,
+        "fp": 83,
+        "fn": 0,
+        "tp": 3,
+        "confusion_matrix": [
+          [
+            1907,
+            83
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "predicted_positives": 86
+      },
+      "untouched_test_at_val_threshold": {
+        "threshold": 0.7,
+        "accuracy": 0.964877,
+        "precision": 0.0411,
+        "recall": 1.0,
+        "f1": 0.0789,
+        "tn": 1920,
+        "fp": 70,
+        "fn": 0,
+        "tp": 3,
+        "confusion_matrix": [
+          [
+            1920,
+            70
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "predicted_positives": 73
+      }
+    }
+  ],
+  "selected_by_validation": {
+    "id": "original_rf",
+    "label": "Original Random Forest (Colab config)",
+    "selection_rule": "Highest chronological validation PR-AUC (tie-break: validation F1). Untouched test set was NEVER used to choose model or threshold.",
+    "validation_pr_auc": 0.1801,
+    "selected_threshold": 0.15,
+    "validation_metrics": {
+      "threshold": 0.15,
+      "accuracy": 0.996989,
+      "precision": 0.2,
+      "recall": 0.3333,
+      "f1": 0.25,
+      "tn": 1986,
+      "fp": 4,
+      "fn": 2,
+      "tp": 1,
+      "confusion_matrix": [
+        [
+          1986,
+          4
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "predicted_positives": 5
+    },
+    "untouched_test_metrics_at_val_threshold": {
+      "threshold": 0.15,
+      "accuracy": 0.995484,
+      "precision": 0.2,
+      "recall": 0.6667,
+      "f1": 0.3077,
+      "tn": 1982,
+      "fp": 8,
+      "fn": 1,
+      "tp": 2,
+      "confusion_matrix": [
+        [
+          1982,
+          8
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "predicted_positives": 10
+    },
+    "untouched_test_metrics_at_0_50": {
+      "threshold": 0.5,
+      "accuracy": 0.998495,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tn": 1990,
+      "fp": 0,
+      "fn": 3,
+      "tp": 0,
+      "confusion_matrix": [
+        [
+          1990,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "predicted_positives": 0
+    }
+  },
+  "key_findings": [
+    "Extreme class imbalance: only 15 positive pre-failure hours exist across 9,965 rows (0.1505% positive rate: 9 inner-train, 3 validation, 3 untouched test).",
+    "Chronological splitting is strictly preserved: inner train ends before validation begins, and validation ends at 2023-11-29 14:00:00 before the untouched test set starts at 2023-11-29 15:00:00.",
+    "The original Random Forest DOES rank failure windows high \u2014 it simply never crosses 0.50: max test probability is 0.4795, with actual failures #2 (p=0.4395, rank 3) and #3 (p=0.2862, rank 5) sitting in the top 0.3% of all test hours.",
+    "Adjacent-hour point-label rigidity hurts exact-hour metrics: rows 9475 (p=0.4795, y=0) and 9181 (p=0.4662, y=0) occur literally 1 hour after actual failure rows 9474 and 9180 because sensor degradation persists across consecutive hours.",
+    "With only 3 validation failures and 3 untouched test failures, a single caught or missed event swings Recall by 33.3 percentage points \u2014 making conclusions statistically fragile until more real run-to-failure events are collected."
+  ],
+  "recommendations": [
+    "Keep the original model.pkl preserved as baseline and compare any future candidate strictly via chronological validation PR-AUC + Recall at fixed alert budget.",
+    "Collect significantly more real failure records (ideally 50\u2013200+ distinct failure episodes) before trusting any model for automated shutdowns.",
+    "Evaluate event-level / window-based alert scoring (e.g., flagging within a \u00b16h or 24h pre-failure window) instead of penalizing a warning fired 1 hour before/after the exact shifted timestamp.",
+    "Deploy lower probability thresholds ONLY after confirming operators can handle the resulting false-alarm volume on future unseen weeks."
+  ]
+}

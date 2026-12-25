@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  body {
+    background-color: #F5F5F0;
+    color: #20262D;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F5F5F0;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #CFD3D7;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ADB3BA;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-surface border border-line rounded-lg shadow-hairline;
+  }
+
+  .panel-muted {
+    @apply bg-[#FAF9F6] border border-line rounded-lg;
+  }
+
+  .input-field {
+    @apply w-full rounded-md bg-surface border border-[#D4D8DC] px-3 py-2 text-sm text-ink placeholder-[#8E96A0] focus:outline-none focus:ring-2 focus:ring-navy/15 focus:border-navy transition-colors;
+  }
+
+  .label-field {
+    @apply block text-xs font-semibold text-ink mb-1.5;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-copper px-4 py-2 text-sm font-semibold text-white hover:bg-copper-hover active:translate-y-px disabled:opacity-50 disabled:cursor-not-allowed transition-colors;
+  }
+
+  .btn-navy {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navy-light active:translate-y-px disabled:opacity-50 disabled:cursor-not-allowed transition-colors;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-[#CFD3D7] bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-navy hover:bg-[#FAF9F6] disabled:opacity-50 disabled:cursor-not-allowed transition-colors;
+  }
+
+  .btn-danger-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-danger-border bg-danger-soft px-4 py-2 text-sm font-medium text-danger hover:bg-[#F5E0E0] disabled:opacity-50 transition-colors;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.12em] text-copper;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}

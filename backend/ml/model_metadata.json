@@ -1,0 +1,146 @@
+{
+  "model_name": "RandomForestClassifier",
+  "model_version": "rf-colab-v1.0",
+  "source_dataset": "iot_sensor_telemetry.csv",
+  "exported_at_utc": "2026-12-25T18:08:58.153460+00:00",
+  "sklearn_version": "1.6.1",
+  "pandas_version": "2.2.3",
+  "numpy_version": "2.1.3",
+  "hyperparameters": {
+    "n_estimators": 300,
+    "class_weight": "balanced",
+    "random_state": 42,
+    "min_samples_leaf": 2
+  },
+  "feature_order": [
+    "Sensor_Temp_C",
+    "Sensor_Vibration_mm",
+    "Sensor_Voltage_V",
+    "Temperature_Rolling_Mean_12h",
+    "Vibration_Rolling_Std_12h"
+  ],
+  "target_column": "Failure_In_24_Hours",
+  "dataset_summary": {
+    "raw_rows": 10000,
+    "raw_columns": 5,
+    "rows_after_rolling": 9989,
+    "final_rows": 9965,
+    "train_rows": 7972,
+    "test_rows": 1993,
+    "total_normal": 9950,
+    "total_failures": 15,
+    "train_normal": 7960,
+    "train_failures": 12,
+    "test_normal": 1990,
+    "test_failures": 3,
+    "start_timestamp": "2023-01-01 11:00:00",
+    "train_end_timestamp": "2023-11-29 14:00:00",
+    "test_start_timestamp": "2023-11-29 15:00:00",
+    "end_timestamp": "2024-02-20 15:00:00"
+  },
+  "evaluation_at_default_threshold": {
+    "threshold": 0.5,
+    "accuracy": 0.9984947315604616,
+    "precision_class_1": 0.0,
+    "recall_class_1": 0.0,
+    "f1_class_1": 0.0,
+    "confusion_matrix": [
+      [
+        1990,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "max_test_probability": 0.479499,
+    "classification_report": {
+      "0": {
+        "precision": 0.9984947315604616,
+        "recall": 1.0,
+        "f1-score": 0.9992467988953051,
+        "support": 1990.0
+      },
+      "1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 3.0
+      },
+      "accuracy": 0.9984947315604616,
+      "macro avg": {
+        "precision": 0.4992473657802308,
+        "recall": 0.5,
+        "f1-score": 0.49962339944765255,
+        "support": 1993.0
+      },
+      "weighted avg": {
+        "precision": 0.9969917289539983,
+        "recall": 0.9984947315604616,
+        "f1-score": 0.9977426642256182,
+        "support": 1993.0
+      }
+    }
+  },
+  "feature_importances": [
+    {
+      "feature": "Sensor_Vibration_mm",
+      "importance": 0.385154
+    },
+    {
+      "feature": "Temperature_Rolling_Mean_12h",
+      "importance": 0.264124
+    },
+    {
+      "feature": "Sensor_Temp_C",
+      "importance": 0.261841
+    },
+    {
+      "feature": "Vibration_Rolling_Std_12h",
+      "importance": 0.05572
+    },
+    {
+      "feature": "Sensor_Voltage_V",
+      "importance": 0.033161
+    }
+  ],
+  "feature_baselines": {
+    "Sensor_Temp_C": {
+      "mean": 66.3389,
+      "std": 5.8229,
+      "min": 53.2328,
+      "max": 121.6637,
+      "p95": 77.9954
+    },
+    "Sensor_Vibration_mm": {
+      "mean": 1.4194,
+      "std": 0.8153,
+      "min": 0.4287,
+      "max": 8.8609,
+      "p95": 3.2752
+    },
+    "Sensor_Voltage_V": {
+      "mean": 219.8073,
+      "std": 2.4397,
+      "min": 192.7429,
+      "max": 227.3832,
+      "p95": 223.2394
+    },
+    "Temperature_Rolling_Mean_12h": {
+      "mean": 66.3403,
+      "std": 4.8428,
+      "min": 62.2375,
+      "max": 110.0369,
+      "p95": 78.0195
+    },
+    "Vibration_Rolling_Std_12h": {
+      "mean": 0.2293,
+      "std": 0.2089,
+      "min": 0.0733,
+      "max": 3.3644,
+      "p95": 0.3161
+    }
+  },
+  "honest_notes": "Evaluated on the chronological final 20% test split (1,993 hours, 3 positive pre-failure events) using scikit-learn 1.6.1. Confusion matrix: TN=1990, FP=0, FN=3, TP=0 (precision=0.00, recall=0.00, F1=0.00, accuracy=0.9985). Because only 12 positive examples appeared in training, evaluate alerts cautiously and validate with more failure records."
+}
