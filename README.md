@@ -2,24 +2,101 @@
 
 **Predict Smarter. Maintain Better.**
 
-An AI-powered predictive maintenance platform that analyses hourly IoT sensor readings (`Sensor_Temp_C`, `Sensor_Vibration_mm`, `Sensor_Voltage_V`, and 12-hour rolling features) to estimate the risk of industrial machine failure within the next 24 hours (`Failure_In_24_Hours`).
+An intelligent predictive maintenance platform that analyses hourly industrial IoT sensor data (`Sensor_Temp_C`, `Sensor_Vibration_mm`, `Sensor_Voltage_V`, and 12-hour rolling features) using machine learning to identify potential equipment failures within the next 24 hours (`Failure_In_24_Hours`).
 
 ---
 
-## Architecture Overview
+## Project Overview
 
-- **Frontend (`/frontend`):** React 18, Vite 6, Tailwind CSS, Recharts, Lucide React
-- **Backend (`/backend`):** Python 3.12, FastAPI, SQLAlchemy 2, Pydantic v2, PyJWT, bcrypt, ReportLab
-- **ML Pipeline (`/backend/ml`):** Exact `RandomForestClassifier` (300 trees, `class_weight='balanced'`, `min_samples_leaf=2`, chronological 80/20 split) serialized under `scikit-learn==1.6.1`, plus leak-free validation diagnosis in `model_diagnosis.json`
-- **Database:** PostgreSQL (**Supabase** in production via `DATABASE_URL` + `/backend/sql/supabase_schema.sql`), with local SQLite dev support in `backend/.env`
+PREDIXORA AI combines a light industrial enterprise web interface, a FastAPI REST backend, PostgreSQL-compatible persistence, and a real serialized `RandomForestClassifier` trained on `iot_sensor_telemetry.csv`.
 
-> **Data Honesty Note:** Manual entries and uploaded CSV logs are historical / operator-provided readings, **not** live hardware IoT streams. Model evaluation metrics are preserved unmodified (`99.85%` raw accuracy, `0.00` recall at default `0.50` cutoff, CM `[[1990, 0], [3, 0]]`, max test probability `0.4795`).
+> **Transparency Note:** Manual entries and uploaded CSV logs are historical or operator-provided readings — **not** live IoT hardware streams. Evaluation metrics from the original Google Colab model are preserved unmodified (`99.85%` raw accuracy, `0.00` precision, **`0.00` recall warning**, `0.00` F1 at default `0.50` cutoff, CM `[[1990, 0], [3, 0]]`, max test probability `0.4795`).
 
 ---
 
-## Local Development Setup
+## Features
 
-### 1. Backend (FastAPI + ML)
+- **Landing Page:** Asymmetric hero with custom SVG sample telemetry visualization, overview, capabilities, workflow, and tech stack.
+- **Authentication:** User registration, login, logout, salted `bcrypt` password hashing, JWT bearer sessions, password visibility toggle, and protected routes.
+- **Operations Dashboard:** Personalized greeting, live date, monitoring status, notifications popover, fleet KPIs, machine health breakdown, activity timeline, and operational summary.
+- **Machine Management:** Add, edit, delete, inspect, search, and filter equipment by status (`healthy`, `warning`, `critical`, `offline`).
+- **Sensor Monitoring:** Manual reading entry, CSV upload with client-side first-5-row preview and validation, server-side 12-hour rolling mean/std calculation, trend chart, and history table.
+- **AI Prediction:** Dedicated 5-feature Random Forest inference (`Failure_In_24_Hours`), adjustable probability threshold, timestamped result card, maintenance recommendations, and persisted history.
+- **Analytics:** Temperature, vibration (with 12h std), voltage (with `220 V` ref), and prediction history charts; exact 6-decimal Colab feature importance chart & table; confusion matrix; zero-recall warning banner; explicit real-vs-static data badges.
+- **Model Diagnosis (`/diagnosis`):** Plain-language metric guide, strict 3-way chronological split verification, Validation Precision-Recall curve, interactive threshold sweep slider, top-8 test probabilities, 5-model honest comparison table, and small-sample limitation notes.
+- **Reports:** Fleet and per-machine health summaries with real downloadable **ReportLab PDF** exports.
+- **Profile & Settings:** Profile editing, password change (with visibility toggle), and logout.
+
+---
+
+## Technology Stack
+
+| Layer | Technologies |
+| --- | --- |
+| **Frontend** | React 18, Vite 6, Tailwind CSS 3, Recharts, Lucide React, Manrope & Inter fonts |
+| **Backend** | Python 3.12.10, FastAPI 0.115.6, SQLAlchemy 2.0.36, Pydantic v2, PyJWT, bcrypt, ReportLab |
+| **Machine Learning** | `scikit-learn==1.6.1`, Pandas 2.2.3, NumPy 2.1.3, joblib (`RandomForestClassifier`, 300 trees) |
+| **Database** | PostgreSQL (**Supabase** for production) / SQLite (local development) |
+| **Deployment** | GitHub (source), Render (backend), Supabase (database), Vercel (frontend) |
+
+---
+
+## Project Structure
+
+```text
+predixora-ai/
+├── .gitignore
+├── README.md
+├── render.yaml
+├── backend/
+│   ├── .env.example
+│   ├── .python-version
+│   ├── Dockerfile
+│   ├── pytest.ini
+│   ├── requirements.txt             # Production dependencies
+│   ├── requirements-dev.txt         # Includes pytest + httpx for testing
+│   ├── app/
+│   │   ├── main.py                  # FastAPI entry point (app.main:app)
+│   │   ├── core/                    # config.py, database.py, security.py
+│   │   ├── models/                  # users, machines, sensor_readings, predictions
+│   │   ├── schemas/                 # Pydantic request/response schemas
+│   │   ├── services/                # ml_service, telemetry, recommendations, PDF reports
+│   │   └── api/                     # deps.py + routes/
+│   ├── ml/
+│   │   ├── model.pkl                # Serialized Random Forest model (1.06 MB)
+│   │   ├── model_metadata.json      # Exact evaluation metrics & feature importances
+│   │   ├── model_diagnosis.json     # Leak-free validation PR curve & comparison results
+│   │   ├── export_model.py          # Reproducible export script
+│   │   ├── diagnose_and_compare.py  # Leak-free 3-way split diagnosis script
+│   │   └── README.md
+│   ├── scripts/
+│   │   └── init_db.py               # Safe idempotent DB initializer & table verifier
+│   ├── sql/
+│   │   └── supabase_schema.sql      # PostgreSQL DDL for Supabase SQL Editor
+│   └── tests/                       # Pytest integration suite
+└── frontend/
+    ├── .env.example
+    ├── index.html
+    ├── package.json
+    ├── postcss.config.js
+    ├── tailwind.config.js
+    ├── vercel.json                  # SPA rewrite rules
+    ├── vite.config.js               # Dev proxy (/api -> 127.0.0.1:8000)
+    └── src/
+        ├── App.jsx
+        ├── index.css
+        ├── main.jsx
+        ├── services/api.js
+        ├── context/                 # AuthContext, ToastContext
+        ├── components/              # layout/, ui/, auth/, analytics/
+        └── pages/                   # Landing, Auth, Dashboard, Machines, Sensors, Predict, Analytics, Diagnosis, Reports, Profile
+```
+
+---
+
+## Local Setup Instructions
+
+### 1. Backend Setup (FastAPI + ML)
 
 ```powershell
 cd backend
@@ -28,78 +105,80 @@ python -m venv .venv
 pip install -r requirements-dev.txt
 
 copy .env.example .env
-# Generate a strong JWT secret and paste into backend/.env:
+# Generate a strong JWT secret and paste it into backend/.env:
 python -c "import secrets; print(secrets.token_urlsafe(48))"
 
-# Initialize / verify DB tables safely (never drops data)
+# Safely initialize/verify database tables (never drops existing data)
 python scripts/init_db.py
-
-# Run API server (Swagger docs: http://127.0.0.1:8000/docs)
-uvicorn app.main:app --reload --port 8000
 ```
 
-### 2. Run Backend Tests
+**Start Backend:**
+```powershell
+cd backend
+.\.venv\Scripts\uvicorn.exe app.main:app --reload --port 8000
+```
+- API root: `http://127.0.0.1:8000`
+- Swagger UI: `http://127.0.0.1:8000/docs`
+- Health check: `http://127.0.0.1:8000/api/health`
 
+**Run Backend Tests:**
 ```powershell
 cd backend
 .\.venv\Scripts\pytest.exe
 ```
 
-### 3. Frontend (React + Vite)
+### 2. Frontend Setup (React + Vite)
 
 ```powershell
 cd frontend
 npm install
-npm run dev
 ```
 
-Open **http://localhost:5173** (Vite proxies `/api` to `http://127.0.0.1:8000` in dev only).
+**Start Frontend:**
+```powershell
+cd frontend
+npm run dev
+```
+- Web app: `http://localhost:5173` (Vite proxies `/api` to `http://127.0.0.1:8000` in development).
+
+**Build Frontend for Production:**
+```powershell
+cd frontend
+npm run build
+```
 
 ---
 
-## Production Deployment Checklist
+## Environment Variables
 
-### Step 1 — Database: Supabase PostgreSQL
-1. Create a new project in [Supabase](https://supabase.com).
-2. Open **SQL Editor** and run `backend/sql/supabase_schema.sql` (SQLAlchemy also creates tables idempotently on startup).
-3. Copy your PostgreSQL URI from **Project Settings → Database → Connection string**:
-   - **Direct connection (port 5432):** keep `DB_USE_NULL_POOL=false`
-   - **Transaction Pooler (port 6543):** set `DB_USE_NULL_POOL=true`
-   - SSL (`sslmode=require`) is automatically enforced by `backend/app/core/config.py` for Supabase hosts.
-4. *(Optional)* Verify connectivity and tables from your local terminal without touching SQLite:
-   ```powershell
-   $env:DATABASE_URL="postgresql://..."
-   $env:ENVIRONMENT="production"
-   $env:JWT_SECRET_KEY="<32+-char-secret>"
-   python backend/scripts/init_db.py
-   ```
+### Backend (`backend/.env` locally, Render env vars in production)
 
-### Step 2 — Source Code: GitHub
-1. Confirm `.env`, `backend/.env`, `*.db`, `*.pem`, `*.key`, `backend/.venv/`, and `frontend/node_modules/` are **not** staged (all excluded by `.gitignore`).
-2. Confirm `backend/ml/model.pkl`, `backend/ml/model_metadata.json`, and `backend/ml/model_diagnosis.json` **are** committed.
-3. Push `predixora-ai` to your GitHub repository.
+| Variable | Required | Default / Example | Description |
+| --- | --- | --- | --- |
+| `ENVIRONMENT` | Yes | `development` / `production` | Enables strict production validation for JWT secret & Postgres URL |
+| `DATABASE_URL` | Yes (prod) | `sqlite:///./predixora_dev.db` | Supabase PostgreSQL URI in production (`sslmode=require` auto-added for Supabase hosts) |
+| `DB_USE_NULL_POOL` | No | `false` | Set `true` when using Supabase Transaction Pooler (port `6543`) |
+| `JWT_SECRET_KEY` | Yes (prod) | 32+ char random string | Used to sign JWT tokens; startup fails in production if weak/default |
+| `JWT_ALGORITHM` | No | `HS256` | JWT signing algorithm |
+| `JWT_EXPIRE_MINUTES` | No | `1440` | Token expiry in minutes (24 hours default) |
+| `CORS_ORIGINS` | Yes (prod) | `https://your-app.vercel.app` | Comma-separated exact allowed origins (trailing slashes stripped) |
+| `CORS_ORIGIN_REGEX` | No | *(empty)* | Optional regex for Vercel preview URLs |
+| `MODEL_PATH` | No | `ml/model.pkl` | Path to serialized Random Forest model relative to `backend/` |
+| `MODEL_METADATA_PATH` | No | `ml/model_metadata.json` | Path to evaluation metadata JSON relative to `backend/` |
+| `DEFAULT_FAILURE_THRESHOLD` | No | `0.50` | Default probability threshold for binary failure alerts |
 
-### Step 3 — Backend: Render
-1. Go to [Render](https://render.com) → **New → Blueprint** (auto-reads `render.yaml`), or create a **Web Service** manually:
-   - **Root Directory:** `backend`
-   - **Runtime:** Python (`3.12.10` pinned in `backend/.python-version`)
-   - **Build Command:** `pip install -r requirements.txt`
-   - **Start Command:** `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-   - **Health Check Path:** `/api/health`
-2. Set environment variables on Render:
-   - `ENVIRONMENT` = `production`
-   - `DATABASE_URL` = your Supabase PostgreSQL URI
-   - `DB_USE_NULL_POOL` = `false` (or `true` if using Supabase Transaction Pooler port `6543`)
-   - `JWT_SECRET_KEY` = generated strong 32+ char secret (production startup fails loudly if missing or weak)
-   - `CORS_ORIGINS` = exact Vercel production URL (e.g. `https://predixora-ai.vercel.app`)
-   - `CORS_ORIGIN_REGEX` = *(optional)* `^https://predixora-ai.*\.vercel\.app$` for Vercel preview deployments
-3. Confirm `https://<your-render-service>.onrender.com/api/health` returns `"status": "ok"`, `"database_dialect": "postgresql"`, and `"model_loaded": true`.
+### Frontend (`frontend/.env` locally, Vercel env vars in production)
 
-### Step 4 — Frontend: Vercel
-1. Go to [Vercel](https://vercel.com) → **Add New Project** → import your GitHub repo.
-2. Set **Root Directory** to `frontend`.
-3. Confirm Framework Preset is **Vite**, Build Command `npm run build`, Output Directory `dist`.
-4. Add Environment Variable:
-   - `VITE_API_BASE_URL` = `https://<your-render-service>.onrender.com` *(no trailing slash needed — stripped automatically)*
-5. `frontend/vercel.json` handles SPA route rewrites (`/dashboard`, `/analytics`, etc.) automatically.
-6. After deploy, update Render's `CORS_ORIGINS` to include the final Vercel URL if it differs, then test registration, machine creation, CSV upload, AI prediction, analytics charts, and PDF download end to end.
+| Variable | Required | Example | Description |
+| --- | --- | --- | --- |
+| `VITE_API_BASE_URL` | Yes (prod) | `https://predixora-ai-api.onrender.com` | Base URL of the deployed FastAPI backend (leave empty locally to use Vite dev proxy) |
+
+---
+
+## Deployment Checklist (GitHub → Supabase → Render → Vercel)
+
+1. **Supabase:** Create a project, run `backend/sql/supabase_schema.sql` in **SQL Editor**, and copy your PostgreSQL URI.
+2. **GitHub:** Push this repository (verify `.env`, `*.db`, `*.csv`, `.venv/`, and `node_modules/` are ignored).
+3. **Render:** Create a Blueprint from `render.yaml` (or Web Service with root `backend`, build `pip install -r requirements.txt`, start `uvicorn app.main:app --host 0.0.0.0 --port $PORT`, health check `/api/health`) and configure env vars.
+4. **Vercel:** Import repo with root `frontend`, set `VITE_API_BASE_URL` to your Render backend URL, and deploy (`frontend/vercel.json` handles SPA routing).
+5. **Final check:** Update Render's `CORS_ORIGINS` to match the final Vercel URL and verify auth, CSV upload, prediction, analytics, diagnosis, and PDF export end to end.

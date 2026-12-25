@@ -34,6 +34,17 @@ backend/.venv/
 *.sqlite
 *.sqlite3
 
+# Uploaded private user files & logs
+uploads/
+backend/uploads/
+private/
+*.csv
+*.log
+*.bak
+*.crt
+*.p12
+*.pfx
+
 # Node / Vite
 node_modules/
 frontend/node_modules/
