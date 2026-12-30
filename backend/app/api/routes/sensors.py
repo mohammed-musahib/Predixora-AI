@@ -65,10 +65,11 @@ async def upload_sensor_csv(
             detail="Please upload a valid .csv file.",
         )
 
-    content = await file.read()
-    if len(content) > 10 * 1024 * 1024:
+    max_bytes = 10 * 1024 * 1024
+    content = await file.read(max_bytes + 1)
+    if len(content) > max_bytes:
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
+            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
             detail="CSV file exceeds the 10 MB upload limit.",
         )
 

@@ -3,6 +3,7 @@ Real downloadable PDF report generator powered by ReportLab.
 Produces clean, dark-header industrial PDF reports for fleet summaries and individual machines.
 """
 
+import html
 import io
 from datetime import datetime, timezone
 from typing import Iterable, Optional
@@ -59,12 +60,17 @@ def generate_summary_pdf(
     story = []
 
     now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    safe_title = html.escape(title)
+    safe_name = html.escape(user_name)
+    safe_email = html.escape(user_email)
+    safe_mode = html.escape(str(model_status.get("mode", "unknown")))
+    safe_version = html.escape(str(model_status.get("model_version", "N/A")))
     story.append(Paragraph("PREDIXORA AI  ·  PREDICT SMARTER. MAINTAIN BETTER.", st["brand"]))
-    story.append(Paragraph(title, st["title"]))
+    story.append(Paragraph(safe_title, st["title"]))
     story.append(
         Paragraph(
-            f"Prepared for: <b>{user_name}</b> ({user_email})  ·  Generated: {now_str}  ·  "
-            f"Model mode: <b>{model_status.get('mode', 'unknown')}</b> ({model_status.get('model_version', 'N/A')})",
+            f"Prepared for: <b>{safe_name}</b> ({safe_email})  ·  Generated: {now_str}  ·  "
+            f"Model mode: <b>{safe_mode}</b> ({safe_version})",
             st["sub"],
         )
     )
