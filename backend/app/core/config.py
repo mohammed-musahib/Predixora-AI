@@ -1,6 +1,6 @@
 from functools import lru_cache
 from typing import List, Optional
-from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
+from urllib.parse import parse_qsl, quote, unquote, urlencode, urlparse, urlunparse
 
 from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -72,14 +72,27 @@ class Settings(BaseSettings):
     @property
     def sqlalchemy_database_url(self) -> str:
         url = self.DATABASE_URL.strip()
-        # Render / Supabase sometimes supply postgres:// which SQLAlchemy 2 rejects
+        # Normalize legacy/v3 schemes to psycopg2 (matches installed psycopg2-binary dependency)
         if url.startswith("postgres://"):
-            url = url.replace("postgres://", "postgresql+psycopg2://", 1)
-        elif url.startswith("postgresql://") and "+psycopg" not in url:
-            url = url.replace("postgresql://", "postgresql+psycopg2://", 1)
+            url = "postgresql+psycopg2://" + url[len("postgres://"):]
+        elif url.startswith("postgresql://"):
+            url = "postgresql+psycopg2://" + url[len("postgresql://"):]
+        elif url.startswith("postgresql+psycopg://"):
+            url = "postgresql+psycopg2://" + url[len("postgresql+psycopg://"):]
 
-        # Ensure Supabase PostgreSQL connections enforce SSL
         if url.startswith("postgresql+psycopg2://"):
+            scheme, rest = url.split("://", 1)
+            # Split authority/path on the LAST '@' so raw '@' inside passwords won't break parsing
+            if "@" in rest:
+                userinfo, host_and_rest = rest.rsplit("@", 1)
+                if ":" in userinfo:
+                    user, password = userinfo.split(":", 1)
+                    # Decode once then encode so raw (@, #, :, /, ?, %) and pre-encoded (%40) passwords both work
+                    safe_user = quote(unquote(user), safe="")
+                    safe_password = quote(unquote(password), safe="")
+                    url = f"{scheme}://{safe_user}:{safe_password}@{host_and_rest}"
+
+            # Ensure Supabase PostgreSQL connections enforce SSL
             parsed = urlparse(url)
             host = (parsed.hostname or "").lower()
             query_params = dict(parse_qsl(parsed.query, keep_blank_values=True))

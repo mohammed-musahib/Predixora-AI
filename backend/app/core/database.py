@@ -16,8 +16,10 @@ elif settings.DB_USE_NULL_POOL:
     # Recommended for Supabase Transaction Pooler (port 6543) to avoid stale pooled connections
     engine_kwargs["poolclass"] = NullPool
 else:
+    # Sized conservatively for Supabase Session Pooler (port 5432) limits
     engine_kwargs["pool_size"] = 5
-    engine_kwargs["max_overflow"] = 10
+    engine_kwargs["max_overflow"] = 5
+    engine_kwargs["pool_recycle"] = 300
 
 engine = create_engine(db_url, connect_args=connect_args, **engine_kwargs)
 
